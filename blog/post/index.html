@@ -5,6 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title id="page-title">Blog Post — Nyein Chan</title>
   <meta name="description" id="page-desc" content="Technical article by Nyein Chan, DevOps Engineer.">
+  <link rel="canonical" id="page-canonical" href="https://www.nyeinchan.site/blog/post/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#131b2e">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Nyein Chan — Portfolio">
+  <meta property="og:title" id="og-title" content="Blog Post — Nyein Chan">
+  <meta property="og:description" id="og-desc" content="Technical article by Nyein Chan, DevOps Engineer.">
+  <meta property="og:url" id="og-url" content="https://www.nyeinchan.site/blog/post/">
+  <meta property="og:image" content="https://www.nyeinchan.site/profile.jpeg">
+  <meta property="og:locale" content="en_US">
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" id="tw-title" content="Blog Post — Nyein Chan">
+  <meta name="twitter:description" id="tw-desc" content="Technical article by Nyein Chan, DevOps Engineer.">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -170,6 +186,19 @@
         document.getElementById('post-date').textContent  = meta.date;
         document.getElementById('post-read-time').textContent = estimateReadTime(markdown);
         document.getElementById('post-tags').innerHTML    = renderTags(meta.tags);
+
+        // Keep SEO/social meta in sync with the loaded post
+        const postUrl = 'https://www.nyeinchan.site/blog/post/?slug=' + slug;
+        const setAttr = (id, attr, value) => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute(attr, value);
+        };
+        setAttr('page-canonical', 'href', postUrl);
+        setAttr('og-title', 'content', meta.title + ' — Nyein Chan');
+        setAttr('og-desc', 'content', meta.title);
+        setAttr('og-url', 'content', postUrl);
+        setAttr('tw-title', 'content', meta.title + ' — Nyein Chan');
+        setAttr('tw-desc', 'content', meta.title);
 
         // Render markdown → HTML using marked.js
         marked.setOptions({ breaks: true, gfm: true });
